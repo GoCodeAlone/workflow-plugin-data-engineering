@@ -1,5 +1,7 @@
 # workflow-plugin-data-engineering
 
+> ⚠️ **Experimental** — This plugin compiles and passes its unit tests but has not been validated in any active GoCodeAlone-internal production deployment. Use with caution. Please [open an issue](https://github.com/GoCodeAlone/workflow-plugin-data-engineering/issues/new) if you adopt it so we can promote it to **verified** status.
+
 Data engineering plugin for the [GoCodeAlone/workflow](https://github.com/GoCodeAlone/workflow) engine. Provides CDC, lakehouse (Iceberg), time-series (InfluxDB, TimescaleDB, ClickHouse, QuestDB, Druid), graph (Neo4j), data quality, schema migrations, multi-tenancy, and data catalog (DataHub, OpenMetadata) capabilities.
 
 ## Install
