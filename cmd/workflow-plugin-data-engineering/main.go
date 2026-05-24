@@ -9,8 +9,8 @@ import (
 	sdk "github.com/GoCodeAlone/workflow/plugin/external/sdk"
 )
 
-var version = "dev"
+var version = "0.0.0"
 
 func main() {
-	sdk.Serve(internal.NewDataEngineeringPlugin(version))
+	sdk.Serve(internal.NewDataEngineeringPlugin(version), sdk.WithBuildVersion(sdk.ResolveBuildVersion(version)))
 }
