@@ -9,8 +9,9 @@ import (
 	sdk "github.com/GoCodeAlone/workflow/plugin/external/sdk"
 )
 
-var version = "0.0.0"
+// Version is stamped at release time via goreleaser ldflags (-X main.Version=<tag>).
+var Version = "0.0.0"
 
 func main() {
-	sdk.Serve(internal.NewDataEngineeringPlugin(version), sdk.WithBuildVersion(sdk.ResolveBuildVersion(version)))
+	sdk.Serve(internal.NewDataEngineeringPlugin(Version), sdk.WithBuildVersion(sdk.ResolveBuildVersion(Version)))
 }
