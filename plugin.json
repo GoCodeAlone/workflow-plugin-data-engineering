@@ -1,6 +1,6 @@
 {
     "name": "workflow-plugin-data-engineering",
-    "version": "0.3.3",
+    "version": "0.0.0",
     "description": "Data engineering plugin: CDC, lakehouse, time-series, graph, data quality, catalog, migration, multi-tenancy",
     "author": "GoCodeAlone",
     "license": "MIT",
