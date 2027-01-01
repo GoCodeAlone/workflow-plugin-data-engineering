@@ -38,11 +38,11 @@ jobs:
           go-version-file: go.mod
           cache: true
 
+      - name: Install exact locked wfctl
+        run: bash scripts/setup-wfctl.sh
+
       - name: Validate strict plugin contracts
-        run: |
-          version=$(go list -m -f '{{.Version}}' github.com/GoCodeAlone/workflow)
-          test -n "$version"
-          WFCTL_NO_UPDATE_CHECK=1 go run "github.com/GoCodeAlone/workflow/cmd/wfctl@$version" plugin validate --file plugin.json --strict-contracts
+        run: WFCTL_NO_UPDATE_CHECK=1 "$RUNNER_TEMP/wfctl-bin/wfctl" plugin validate --file plugin.json --strict-contracts
 
   build:
     runs-on: ubuntu-latest
