@@ -21,12 +21,15 @@ jobs:
           go-version-file: go.mod
           cache: true
 
-      - name: Install wfctl v0.63.2
+      - name: Install exact locked wfctl
         run: |
+          version=$(go list -m -f '{{.Version}}' github.com/GoCodeAlone/workflow)
+          test "$version" = v0.101.2
           mkdir -p "${RUNNER_TEMP}/wfctl-bin"
-          curl -sSfL -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
+          curl -sSfL \
             -o "${RUNNER_TEMP}/wfctl-bin/wfctl" \
-            "https://github.com/GoCodeAlone/workflow/releases/download/v0.63.2/wfctl-linux-amd64"
+            "https://github.com/GoCodeAlone/workflow/releases/download/$version/wfctl-linux-amd64"
+          printf '%s  %s\n' b056b9eb1f8a0f75dca7f8037e5337c81fc806281e9da235544251d929afdead "${RUNNER_TEMP}/wfctl-bin/wfctl" | sha256sum -c -
           chmod +x "${RUNNER_TEMP}/wfctl-bin/wfctl"
       - name: Validate plugin contract for publish (pre-build)
         run: "${{ runner.temp }}/wfctl-bin/wfctl plugin validate-contract --for-publish --tag ${{ github.ref_name }} ."

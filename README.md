@@ -6,6 +6,8 @@ Data engineering plugin for the [GoCodeAlone/workflow](https://github.com/GoCode
 
 ## Install
 
+Building from source requires Go 1.27.2 or newer, the minimum of the current Workflow SDK.
+
 Download from [Releases](https://github.com/GoCodeAlone/workflow-plugin-data-engineering/releases) or install via wfctl:
 
 ```bash
@@ -129,6 +131,14 @@ modules:
       hypertables:
         - { table: metrics, timeColumn: time, chunkInterval: 1d }
 ```
+
+The current pgx driver requires PostgreSQL 15 or newer. Choose a
+TimescaleDB release supported on that PostgreSQL version; compatibility with
+a live TimescaleDB instance is not established by the existing SQL-mock
+tests. PostgreSQL URI query options use libpq-style percent decoding (literal
+plus remains plus; use %20 for space). The driver verifies the server host
+name for verify-ca TLS when no root certificate is configured; verify-ca with
+a configured root certificate retains its previous semantics.
 
 #### `timeseries.clickhouse`
 
